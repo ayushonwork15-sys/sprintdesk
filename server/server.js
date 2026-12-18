@@ -5,6 +5,7 @@ const app = require('./app');
 const { connectDB, disconnectDB } = require('./config/database');
 
 const PORT = Number(process.env.PORT) || 5001;
+const HOST = '0.0.0.0';
 
 const startServer = async () => {
   try {
@@ -15,9 +16,9 @@ const startServer = async () => {
     // Wait for MongoDB connection before accepting HTTP requests
     await connectDB();
 
-    const server = app.listen(PORT, () => {
+    const server = app.listen(PORT, HOST, () => {
       console.log(
-        `SprintDesk API listening on http://localhost:${PORT} (${process.env.NODE_ENV || 'development'})`
+        `SprintDesk API listening on http://${HOST}:${PORT} (${process.env.NODE_ENV || 'development'})`
       );
     });
 

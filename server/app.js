@@ -16,26 +16,40 @@ const aiRoutes = require('./routes/aiRoutes');
 const { apiRateLimiter } = require('./middleware/rateLimitMiddleware');
 const notFoundMiddleware = require('./middleware/notFoundMiddleware');
 const errorMiddleware = require('./middleware/errorMiddleware');
+const AppError = require('./utils/AppError');
 
 const app = express();
+
+// Trust the first reverse proxy (required on Render for accurate client IPs and rate limiting)
+app.set('trust proxy', 1);
 
 // Security headers
 app.use(helmet());
 
-// CORS configuration for allowed origins
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+// CORS configuration for allowed origins (comma-separated in CLIENT_URL)
+const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
+
+const getAllowedOrigins = () => {
+  const configured = process.env.CLIENT_URL;
+  const fallback = process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173';
+  return (configured || fallback)
+    .split(',')
+    .map(normalizeOrigin)
+    .filter(Boolean);
+};
 
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow requests with no origin (e.g., mobile apps, curl, supertest)
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow requests with no origin (e.g., Render health checks, curl, supertest)
+      if (!origin) {
         return callback(null, true);
       }
-      return callback(new Error(`Origin ${origin} is not allowed by CORS policy.`));
+      const allowedOrigins = getAllowedOrigins();
+      if (allowedOrigins.includes(normalizeOrigin(origin))) {
+        return callback(null, true);
+      }
+      return callback(new AppError(`Origin ${origin} is not allowed by CORS policy.`, 403));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
