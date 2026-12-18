@@ -1,6 +1,6 @@
 # SprintDesk Design Decisions & Build Process
 
-This document walks through how I planned and built **SprintDesk** from an empty folder to a working full-stack MERN application — what steps I took, why I picked specific tools for specific jobs, and the real bugs I ran into and fixed along the way.
+This document walks through how I planned and built **SprintDesk** from an empty folder to a working full-stack MERN application: what steps I took, why I picked specific tools for specific jobs, and the real bugs I ran into and fixed along the way.
 
 ---
 
@@ -8,7 +8,7 @@ This document walks through how I planned and built **SprintDesk** from an empty
 
 The goal was straightforward: build a practical, functional MERN application that solves a real problem instead of putting together a basic single-page CRUD demo with hardcoded data.
 
-Most small dev teams (5–30 engineers) hit the same wall once they run more than one project at a time:
+Most small dev teams (5-30 engineers) hit the same wall once they run more than one project at a time:
 - Tasks live in one doc, bugs get pasted into chat, and deadlines sit in a spreadsheet.
 - Leads have no quick, honest number showing whether a project is healthy or falling behind.
 - Simple internal trackers often hide buttons in the frontend without enforcing permissions on the backend.
@@ -17,7 +17,7 @@ I designed **SprintDesk** to bring projects, Kanban tasks, severity-ranked bug t
 
 ---
 
-## 2. How I Built It — Step by Step
+## 2. How I Built It (Step by Step)
 
 ### Step 1: Project Structure & Dev Setup
 Before writing any business logic, I split the repository cleanly into `server/` (Express + Mongoose) and `client/` (React + Vite) with a small root `package.json` and a custom Node launcher (`scripts/dev.js`).
@@ -29,12 +29,12 @@ Before writing any business logic, I split the repository cleanly into `server/`
 ### Step 2: Data Modeling First (MongoDB + Mongoose)
 I modeled the database before writing routes so the API responses and frontend forms would match cleanly from the start. I ended up with 6 collections in `server/models/`:
 
-1. **`User`** — `name`, `email` (unique index), `password` (`select: false`), `role` (`Admin` | `Member`), `jobTitle`.
-2. **`Project`** — `name`, `description`, `owner`, `members[]`, `startDate`, `deadline`, `status`.
-3. **`Task`** — `title`, `description`, `project`, `assignedTo`, `createdBy`, `priority`, `status`, `dueDate`.
-4. **`Bug`** — `title`, `description`, `project`, `reportedBy`, `assignedTo`, `severity`, `status`.
-5. **`Comment`** — polymorphic discussion records (`entityType: 'Task' | 'Bug'`, `entityId`, `project`, `author`, `body`).
-6. **`ActivityLog`** — `actor`, `action`, `entityType`, `entityId`, `project`, `metadata`.
+1. **`User`**: `name`, `email` (unique index), `password` (`select: false`), `role` (`Admin` | `Member`), `jobTitle`.
+2. **`Project`**: `name`, `description`, `owner`, `members[]`, `startDate`, `deadline`, `status`.
+3. **`Task`**: `title`, `description`, `project`, `assignedTo`, `createdBy`, `priority`, `status`, `dueDate`.
+4. **`Bug`**: `title`, `description`, `project`, `reportedBy`, `assignedTo`, `severity`, `status`.
+5. **`Comment`**: polymorphic discussion records (`entityType: 'Task' | 'Bug'`, `entityId`, `project`, `author`, `body`).
+6. **`ActivityLog`**: `actor`, `action`, `entityType`, `entityId`, `project`, `metadata`.
 
 **Key schema decisions:**
 - I used **ObjectId references** instead of embedding tasks, bugs, or comments inside `Project`. Tasks and comments grow continuously and get filtered independently (by status, overdue date, assignee, or severity), so separate collections with compound indexes (`{ project: 1, status: 1 }`, `{ project: 1, severity: 1, status: 1 }`) keep queries fast and clean.
@@ -63,7 +63,7 @@ Rather than filling dashboard charts with fake numbers, I built backend endpoint
 
 ### Step 5: Wiring Live MongoDB Atlas
 Once the local test suite passed, I connected the backend to a live **MongoDB Atlas** cluster (`sprintdesk` database).
-- I made sure `server/server.js` awaits `connectDB()` *before* listening — if the database is unreachable or credentials are wrong, the server logs a clean sanitized error and exits instead of serving broken requests.
+- I made sure `server/server.js` awaits `connectDB()` *before* listening, so if the database is unreachable or credentials are wrong, the server logs a clean sanitized error and exits instead of serving broken requests.
 - `server/config/database.js` strips any `mongodb+srv://user:pass@` credentials out of error strings before logging so passwords never end up in terminal logs.
 
 ### Step 6: React Frontend, Design System & UI/UX Refinement
@@ -119,7 +119,7 @@ Building and verifying the app live surfaced several real bugs that I fixed rath
 3. **Retired Gemini Model Names (`404`):** Live testing against the Gemini API showed `gemini-2.5-flash` returning `404` for newer keys. Querying the live `/v1beta/models` list and updating the fallback chain to `gemini-flash-lite-latest` → `gemini-flash-latest` → `gemini-3.5-flash` made live replies reliable and fast.
 4. **Deprecation Warning in `express-rate-limit`:** Running Jest surfaced a deprecation warning on the default import; changing it to the named export `{ rateLimit }` eliminated the warning cleanly.
 5. **Duplicate Helper Caught During Audit:** While auditing `Tasks.jsx`, I spotted an accidentally duplicated `handleExportCsv` block inside the Kanban column map and a crowded 6-column filter bar; cleaning both up and separating the quick-filter pills fixed alignment across screen sizes.
-6. **Visual Polish from Live Screenshot Review:** Reviewing real 2× screenshots caught two subtle UI flaws — `"Needs Attention"` slightly touching the inner edge of the 96px `HealthGauge` ring, and raw `---` lines appearing in Markdown Assistant replies. Tightening the gauge label width and adding `<hr>` support in `MarkdownMessage.jsx` resolved both.
+6. **Visual Polish from Live Screenshot Review:** Reviewing real 2× screenshots caught two subtle UI flaws: `"Needs Attention"` slightly touching the inner edge of the 96px `HealthGauge` ring, and raw `---` lines appearing in Markdown Assistant replies. Tightening the gauge label width and adding `<hr>` support in `MarkdownMessage.jsx` resolved both.
 7. **Dark Mode Flash & Input Contrast:** Switching themes initially risked a brief white flash on page reload and left borderless pill composer `<textarea>` inputs slightly darker than their container in Dark Mode. Adding a tiny inline boot script in `index.html` and a `.composer-input` transparent override in `index.css` made both modes seamless.
 
 ---
@@ -127,7 +127,7 @@ Building and verifying the app live surfaced several real bugs that I fixed rath
 ## 5. How Core Assessment Requirements Were Met
 
 - **Practical Problem & Workflows:** Addressed fragmented engineering project/bug visibility with end-to-end Admin and Member workflows across 9 screens.
-- **Full MERN Integration:** Real MongoDB Atlas database (6 collections), modular Express REST API (30+ endpoints), React 18 SPA, Node.js runtime — zero mock data.
+- **Full MERN Integration:** Real MongoDB Atlas database (6 collections), modular Express REST API (30+ endpoints), React 18 SPA, and Node.js runtime with zero mock data.
 - **Code Quality & Security:** Layered folder structure, reusable components, three-layer validation (client + `express-validator` + Mongoose), centralized error handling, rate limiting, RBAC enforcement, and gitignored `.env` files.
 - **Testing & Documentation:** `29/29` automated full-stack tests passing (`npm test`), clean Vite production build (`npm run build:client`), plus detailed `README.md`, `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md`, and this walkthrough.
 

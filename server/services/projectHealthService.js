@@ -17,9 +17,9 @@
  *   - Scores are clamped to [0, 100] and rounded to the nearest integer.
  *
  * Interpretation:
- *   80–100: Healthy
- *   60–79:  Needs Attention
- *   0–59:   At Risk
+ *   80-100: Healthy
+ *   60-79:  Needs Attention
+ *   0-59:   At Risk
  */
 
 const isTaskOverdue = (task, now = new Date()) => {

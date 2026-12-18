@@ -142,7 +142,7 @@ erDiagram
 
 ## 5. Custom Project Health Score Metric
 
-SprintDesk computes a transparent, explainable health score (0–100) for every project in `server/services/projectHealthService.js`:
+SprintDesk computes a transparent, explainable health score (0-100) for every project in `server/services/projectHealthService.js`:
 
 $$\text{Health Score} = (0.6 \times C) + (0.2 \times D) + (0.2 \times B)$$
 
@@ -160,9 +160,9 @@ Where:
 ### Score Bands
 | Score Range | Classification | Indicator |
 | :--- | :--- | :--- |
-| `80 – 100` | **Healthy** | Green |
-| `60 – 79` | **Needs Attention** | Amber |
-| `0 – 59` | **At Risk** | Red |
+| `80 - 100` | **Healthy** | Green |
+| `60 - 79` | **Needs Attention** | Amber |
+| `0 - 59` | **At Risk** | Red |
 
 ---
 

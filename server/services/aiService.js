@@ -168,7 +168,7 @@ const callGeminiApi = async ({ message, history = [], workspaceContext }) => {
     'You are the SprintDesk Workspace Assistant, a practical engineering project management & bug triage assistant inside SprintDesk.',
     'You have access to the authenticated user\'s live, RBAC-scoped MongoDB workspace snapshot below.',
     'Rules:',
-    '1. Ground your answers strictly in the provided workspace snapshot — cite exact project names, task titles, bug titles, health scores, and assignees.',
+    '1. Ground your answers strictly in the provided workspace snapshot: cite exact project names, task titles, bug titles, health scores, and assignees.',
     '2. Never invent projects, tasks, bugs, or metrics that do not exist in the snapshot.',
     '3. Keep responses concise, structured with clean Markdown headings or bullet points, and actionable. Use plain text for formulas (do not use LaTeX $...$ notation).',
     '4. Remind the user when relevant that Health Score = 0.6*Completion + 0.2*OnTime + 0.2*BugStability.',
@@ -265,7 +265,7 @@ const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
         '**Priority Follow-ups:**',
         ...overdueTasks
           .slice(0, 4)
-          .map((t) => `- **${t.title}** (${t.project}) — *${t.priority}*, assigned to ${t.assignedTo}, due ${t.dueDate}`)
+          .map((t) => `- **${t.title}** (${t.project}): *${t.priority}*, assigned to ${t.assignedTo}, due ${t.dueDate}`)
       );
     }
     if (openBugs.length > 0) {
@@ -274,7 +274,7 @@ const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
         '**Open Defects to Watch:**',
         ...openBugs
           .slice(0, 3)
-          .map((b) => `- **[${b.severity}] ${b.title}** (${b.project}) — ${b.status}, assigned to ${b.assignedTo}`)
+          .map((b) => `- **[${b.severity}] ${b.title}** (${b.project}): ${b.status}, assigned to ${b.assignedTo}`)
       );
     }
     return lines.join('\n');
@@ -282,13 +282,13 @@ const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
 
   if (q.includes('bug') || q.includes('critical') || q.includes('defect')) {
     if (openBugs.length === 0) {
-      return `Great news — there are currently **0 open bugs** across your ${stats.totalProjects} accessible projects!`;
+      return `Great news: there are currently **0 open bugs** across your ${stats.totalProjects} accessible projects!`;
     }
     const lines = [
       `### Open Defect Triage (${stats.openBugs} Open · ${stats.criticalOpenBugs} Critical)`,
       ...openBugs.map(
         (b) =>
-          `- **[${b.severity}] ${b.title}** — *${b.project}* · Status: \`${b.status}\` · Assignee: **${b.assignedTo}**`
+          `- **[${b.severity}] ${b.title}** (*${b.project}*) · Status: \`${b.status}\` · Assignee: **${b.assignedTo}**`
       ),
       '',
       '**Recommendation:** Resolve `Critical + Open` bugs first because they directly reduce the `Bug Stability (20%)` component of your Project Health Score.',
@@ -304,7 +304,7 @@ const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
       '**Projects Ranked by Risk (Lowest Health First):**',
       ...sorted.map(
         (p) =>
-          `- **${p.name}** — Health: **${p.healthScore}/100 (${p.healthStatus})** · Progress: ${p.progressPct}% · Overdue: ${p.overdueTasks} · Critical Open Bugs: ${p.criticalOpenBugs}`
+          `- **${p.name}**: Health **${p.healthScore}/100 (${p.healthStatus})** · Progress: ${p.progressPct}% · Overdue: ${p.overdueTasks} · Critical Open Bugs: ${p.criticalOpenBugs}`
       ),
     ];
     if (overdueTasks.length > 0) {
@@ -312,7 +312,7 @@ const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
         '',
         '**Overdue Tasks Requiring Immediate Action:**',
         ...overdueTasks.map(
-          (t) => `- **${t.title}** (*${t.project}*) — Assigned to **${t.assignedTo}**, due \`${t.dueDate}\``
+          (t) => `- **${t.title}** (*${t.project}*): Assigned to **${t.assignedTo}**, due \`${t.dueDate}\``
         )
       );
     }

@@ -149,7 +149,7 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
                 <FolderKanban className="w-3.5 h-3.5" />
                 Project
               </p>
-              <p className="font-semibold text-slate-800">{item.project?.name || '—'}</p>
+              <p className="font-semibold text-slate-800">{item.project?.name || '-'}</p>
             </div>
 
             <div className="space-y-1">
@@ -173,7 +173,7 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
                 {isTask ? 'Created By' : 'Reported By'}
               </p>
               <p className="font-medium text-slate-700">
-                {(isTask ? item.createdBy?.name : item.reportedBy?.name) || '—'}
+                {(isTask ? item.createdBy?.name : item.reportedBy?.name) || '-'}
               </p>
             </div>
 

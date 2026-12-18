@@ -17,12 +17,12 @@ npm test
 
 ### Test Suites Included
 
-1. **`server/tests/projectHealth.test.js` (Unit Tests — 3 tests)**
+1. **`server/tests/projectHealth.test.js` (Unit Tests: 3 tests)**
    - Safe handling of empty projects (0 tasks, 0 bugs → score `100`, `Healthy`).
    - Exact weighted formula verification with mixed completed/overdue tasks and critical open bugs (`At Risk`).
-   - Boundary classification for `Needs Attention` (60–79).
+   - Boundary classification for `Needs Attention` (60-79).
 
-2. **`server/tests/api.test.js` (Integration Tests — 16 tests)**
+2. **`server/tests/api.test.js` (Integration Tests: 16 tests)**
    - Health check endpoint (`GET /api/health`) verifying `200` and live MongoDB connection.
    - Successful registration (first user assigned `Admin`, password excluded from response).
    - Duplicate email rejection (`409 Conflict`).

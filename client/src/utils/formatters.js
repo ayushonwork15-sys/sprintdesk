@@ -1,4 +1,4 @@
-export const formatDate = (dateInput, fallback = '—') => {
+export const formatDate = (dateInput, fallback = '-') => {
   if (!dateInput) return fallback;
   const date = new Date(dateInput);
   if (Number.isNaN(date.getTime())) return fallback;

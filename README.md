@@ -23,7 +23,7 @@
 
 ## Overview
 
-SprintDesk is a full-stack project management and bug tracking app built on the MERN stack (MongoDB, Express, React, Node.js). It lets small engineering teams manage projects, run a Kanban task board, track bugs by severity, discuss issues in-context, review team activity, and monitor project health from one place — with Light and Dark mode, real server-side access control, and a live Workspace Assistant backed by Google Gemini.
+SprintDesk is a full-stack project management and bug tracking app built on the MERN stack (MongoDB, Express, React, Node.js). It lets small engineering teams manage projects, run a Kanban task board, track bugs by severity, discuss issues in-context, review team activity, and monitor project health from one place, complete with Light and Dark mode, real server-side access control, and a live Workspace Assistant backed by Google Gemini.
 
 Every chart, counter, Kanban card, comment, and activity log comes straight from MongoDB. There is no mock data layer or client-side localStorage database fallback.
 
@@ -31,7 +31,7 @@ Every chart, counter, Kanban card, comment, and activity log comes straight from
 
 ## The Problem SprintDesk Solves
 
-Small engineering teams (5–30 developers working on a few services at once) usually hit the same set of practical problems as soon as they outgrow a simple to-do list:
+Small engineering teams (5-30 developers working on a few services at once) usually hit the same set of practical problems as soon as they outgrow a simple to-do list:
 
 1. **You only find out a project is in trouble when a deadline is already missed.**
    Tasks live in one doc, bugs get dropped in chat, and nobody has a single clear signal showing whether a project is actually healthy or slipping behind.
@@ -48,8 +48,8 @@ Small engineering teams (5–30 developers working on a few services at once) us
 
 | Problem | What SprintDesk Does | How It's Built |
 | :--- | :--- | :--- |
-| Hard to judge project health quickly | Gives every project a transparent **0–100 Health Score** (`Healthy`, `Needs Attention`, `At Risk`) on the Dashboard and Project Details page. | Custom backend formula in [`projectHealthService.js`](./server/services/projectHealthService.js) weighting task completion (60%), on-time rate (20%), and critical open bugs (20%). |
-| Critical bugs get ignored | Dedicated **Bug Tracker** with 4 severities (`Low`–`Critical`), quick filter pills, and red **Critical Defect Alert** banners on the Dashboard and Bug Tracker. | Indexed `Bug` collection (`{ project, severity, status }`) queried live by the dashboard and bug routes. |
+| Hard to judge project health quickly | Gives every project a transparent **0-100 Health Score** (`Healthy`, `Needs Attention`, `At Risk`) on the Dashboard and Project Details page. | Custom backend formula in [`projectHealthService.js`](./server/services/projectHealthService.js) weighting task completion (60%), on-time rate (20%), and critical open bugs (20%). |
+| Critical bugs get ignored | Dedicated **Bug Tracker** with 4 severities (`Low` to `Critical`), quick filter pills, and red **Critical Defect Alert** banners on the Dashboard and Bug Tracker. | Indexed `Bug` collection (`{ project, severity, status }`) queried live by the dashboard and bug routes. |
 | Loose access control & task reassignment | Strict server-side **Admin vs. Member** permissions: switchable Admin/Member login, private project isolation, and **Admin-only task assignment**. | JWT middleware, `accessService.js` project membership checks, `loginAs` validation, and `isAdmin()` checks in `taskController.js` returning `403` when unauthorized. |
 | Lost context on tasks & bugs | Slide-over **Discussion Drawer** on every task and bug plus an automatic chronological **Activity Log**. | Polymorphic `Comment` model (`Task` / `Bug`) with author/Admin delete checks and backend-written `ActivityLog` entries. |
 | Slow standup & risk prep | Built-in **Workspace Assistant** (`/ai`) connected to **Google Gemini** using your live MongoDB data, plus 1-click **CSV Export** on Projects, Tasks, and Bugs. | RBAC-scoped `buildWorkspaceContext()` sent to Gemini (`gemini-flash-lite-latest`), plus formula-safe RFC-4180 CSV generation in [`exportCsv.js`](./client/src/utils/exportCsv.js). |
@@ -82,7 +82,7 @@ flowchart TD
     F --> G["7. Workspace Assistant & CSV\n(Ask About Risks · Export Reports)"]
 ```
 
-1. **Onboarding & Login:** The first account created in a fresh database becomes the workspace **Admin**; everyone after registers as a **Member**. On `/login`, users pick either **Admin Login** or **Member Login** — the server checks their real database role and returns `403` with a helpful prompt if they picked the wrong tab.
+1. **Onboarding & Login:** The first account created in a fresh database becomes the workspace **Admin**; everyone after registers as a **Member**. On `/login`, users pick either **Admin Login** or **Member Login**, and the server checks their real database role and returns `403` with a helpful prompt if they picked the wrong tab.
 2. **Setting Up a Project:** An Admin or user creates a project with a deadline and adds team members. Any Member who isn't on a project receives `403 Forbidden` if they try to access that project's data, tasks, or bugs. Only the project owner or an Admin can edit project details, manage members, or delete the project.
 3. **Running a Sprint on Tasks:** Admins create and assign tasks to project members. Members can draft unassigned tasks, edit details, drag cards across `To Do` → `In Progress` → `Done`, filter by **Assigned to Me** or **Overdue Only**, and open the right-side **Discussion Drawer** to post updates.
 4. **Triaging Bugs:** When a team member reports a `Critical` bug, an alert banner immediately appears on the Dashboard and Bug Tracker, and that project's Health Score drops. Once an engineer moves the bug to `Resolved`, the alert clears, `BUG_RESOLVED` is logged in Activity History, and the Health Score recovers.
@@ -90,7 +90,7 @@ flowchart TD
 
 ### Roles and Permissions
 
-Every permission check runs on the backend (`authMiddleware`, `roleMiddleware`, `accessService`, and `taskController`) — the UI also disables restricted controls, but the API enforces the rules directly.
+Every permission check runs on the backend (`authMiddleware`, `roleMiddleware`, `accessService`, and `taskController`). The UI also disables restricted controls, but the API enforces the rules directly.
 
 | Action | Workspace Admin | Project Owner | Project Member |
 | :--- | :---: | :---: | :---: |
@@ -146,7 +146,7 @@ Here is everything used to build and test SprintDesk, along with why each piece 
 
 All screenshots below were captured directly from the running app connected to MongoDB Atlas and Google Gemini.
 
-### Dashboard — Light Mode & Google Dark Mode
+### Dashboard (Light Mode & Google Dark Mode)
 
 <table>
   <tr>
@@ -289,19 +289,19 @@ All schemas live in [`server/models/`](./server/models/) with validation, timest
 
 ## Project Health Score
 
-Each project calculates a simple, explainable `0–100` score on the server:
+Each project calculates a simple, explainable `0-100` score on the server:
 
 $$\text{Health Score} = (0.6 \times C) + (0.2 \times D) + (0.2 \times B)$$
 
-- **$C$** — Percentage of tasks with `status === "Done"`
-- **$D$** — Percentage of tasks that are **not overdue** (`dueDate < now` and `status !== "Done"`)
-- **$B$** — Percentage of bugs that are **not both `Critical` and `Open`**
+- **$C$**: Percentage of tasks with `status === "Done"`
+- **$D$**: Percentage of tasks that are **not overdue** (`dueDate < now` and `status !== "Done"`)
+- **$B$**: Percentage of bugs that are **not both `Critical` and `Open`**
 
 | Score | Band | Meaning |
 | :---: | :--- | :--- |
-| **80 – 100** | **Healthy** | On track with low defect risk |
-| **60 – 79** | **Needs Attention** | Some overdue tasks, slower completion, or open defects |
-| **0 – 59** | **At Risk** | High overdue ratio or unresolved critical bugs |
+| **80 - 100** | **Healthy** | On track with low defect risk |
+| **60 - 79** | **Needs Attention** | Some overdue tasks, slower completion, or open defects |
+| **0 - 59** | **At Risk** | High overdue ratio or unresolved critical bugs |
 
 > *Note:* Projects with `0` tasks default $C = 100$ and $D = 100$; projects with `0` bugs default $B = 100$. This is a custom SprintDesk metric rather than an industry standard.
 
@@ -330,7 +330,7 @@ Full payloads, query params, and status codes are documented in [`docs/API.md`](
 
 ### Prerequisites
 - **Node.js** `v18+` (tested on `v24.14.0`) and **npm** `v9+`
-- **MongoDB** — a [MongoDB Atlas](https://www.mongodb.com/atlas) URI or a local MongoDB server (`mongodb://127.0.0.1:27017/sprintdesk`)
+- **MongoDB**: a [MongoDB Atlas](https://www.mongodb.com/atlas) URI or a local MongoDB server (`mongodb://127.0.0.1:27017/sprintdesk`)
 
 ### 1. Install Dependencies
 
@@ -403,8 +403,8 @@ npm run build:client
 ```
 
 ### Verified Results
-- **Backend (`npm run test:server`):** `2 suites passed, 23/23 tests passed` — covers auth, strict email validation (rejecting malformed inputs & altered Gmail variants), Admin/Member login role check, Admin-only task assignment, project isolation (`403`), task Kanban status updates, bug reporting/resolution, comments, Workspace Assistant RBAC isolation, dashboard analytics, validation (`400`), missing resources (`404`), and health score unit tests.
-- **Frontend (`npm run test:client`):** `1 file passed, 8/8 tests passed` — covers `Badge`, `HealthGauge`, `Login` role switcher & strict email validation, CSV formula-injection sanitization, formatters, Dark Mode persistence, and `MarkdownMessage`.
+- **Backend (`npm run test:server`):** `2 suites passed, 23/23 tests passed`. Covers auth, strict email validation (rejecting malformed inputs & altered Gmail variants), Admin/Member login role check, Admin-only task assignment, project isolation (`403`), task Kanban status updates, bug reporting/resolution, comments, Workspace Assistant RBAC isolation, dashboard analytics, validation (`400`), missing resources (`404`), and health score unit tests.
+- **Frontend (`npm run test:client`):** `1 file passed, 8/8 tests passed`. Covers `Badge`, `HealthGauge`, `Login` role switcher & strict email validation, CSV formula-injection sanitization, formatters, Dark Mode persistence, and `MarkdownMessage`.
 - **Vite Build (`npm run build:client`):** Builds cleanly in ~`1.2s` with `0` errors.
 
 See [`docs/TESTING.md`](./docs/TESTING.md) for the full test breakdown and manual QA steps, and [`docs/code0.md`](./docs/code0.md) for the CodeZero VS Code review & verification screenshots.

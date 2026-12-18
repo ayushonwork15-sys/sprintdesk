@@ -418,25 +418,25 @@ export default function AiCopilot() {
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
                   <p className="text-[11px] text-slate-500">Projects</p>
                   <p className="text-xl font-bold text-slate-900 tabular-nums mt-0.5">
-                    {stats?.totalProjects ?? '—'}
+                    {stats?.totalProjects ?? '-'}
                   </p>
                 </div>
                 <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
                   <p className="text-[11px] text-slate-500">Avg Health</p>
                   <p className="text-xl font-bold text-[#34A853] tabular-nums mt-0.5">
-                    {stats ? `${stats.avgHealthScore}/100` : '—'}
+                    {stats ? `${stats.avgHealthScore}/100` : '-'}
                   </p>
                 </div>
                 <div className="rounded-xl bg-amber-50/70 border border-amber-100 p-3.5">
                   <p className="text-[11px] text-amber-700">Overdue Tasks</p>
                   <p className="text-xl font-bold text-amber-800 tabular-nums mt-0.5">
-                    {stats?.overdueTasks ?? '—'}
+                    {stats?.overdueTasks ?? '-'}
                   </p>
                 </div>
                 <div className="rounded-xl bg-red-50/70 border border-red-100 p-3.5">
                   <p className="text-[11px] text-red-700">Critical Bugs</p>
                   <p className="text-xl font-bold text-red-800 tabular-nums mt-0.5">
-                    {stats?.criticalOpenBugs ?? '—'}
+                    {stats?.criticalOpenBugs ?? '-'}
                   </p>
                 </div>
               </div>

@@ -591,7 +591,7 @@ export default function ProjectDetails() {
                   </option>
                   {availableUsers.map((u) => (
                     <option key={u._id} value={u._id}>
-                      {u.name} ({u.email}) — {u.role}
+                      {u.name} ({u.email}) - {u.role}
                     </option>
                   ))}
                 </select>

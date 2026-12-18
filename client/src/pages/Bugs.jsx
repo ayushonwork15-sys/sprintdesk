@@ -154,7 +154,7 @@ export default function Bugs() {
           <AlertTriangle className="w-5 h-5 text-[#EA4335] shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-red-900">
-              Critical Defect Alert — {criticalOpenBugs.length} Critical Open{' '}
+              Critical Defect Alert: {criticalOpenBugs.length} Critical Open{' '}
               {criticalOpenBugs.length === 1 ? 'Bug' : 'Bugs'}
             </p>
             <p className="text-xs text-red-700 mt-0.5">

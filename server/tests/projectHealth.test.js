@@ -33,7 +33,7 @@ describe('Project Health Analytics Formula', () => {
     expect(result.breakdown.criticalOpenBugs).toBe(1);
   });
 
-  test('classifies Needs Attention (60–79) accurately', () => {
+  test('classifies Needs Attention (60-79) accurately', () => {
     const now = new Date('2026-06-15T12:00:00Z');
     const tasks = [
       { status: 'Done', dueDate: '2026-06-20T00:00:00Z' },

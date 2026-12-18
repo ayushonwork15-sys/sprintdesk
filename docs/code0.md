@@ -46,7 +46,7 @@ Below are actual screenshots from running CodeZero (`Code-Zero` agent with `asks
 
 ### 3.1 Project Structure Review
 
-Before moving toward deployment, I opened the **CodeZero** chat panel in VS Code (`Review Project Structure`) and asked it to inspect the repository layout end to end — checking whether the split between `client/`, `server/`, `scripts/`, and `docs/` made sense for a real MERN application and actually matched everything documented in the `README.md`.
+Before moving toward deployment, I opened the **CodeZero** chat panel in VS Code (`Review Project Structure`) and asked it to inspect the repository layout end to end, checking whether the split between `client/`, `server/`, `scripts/`, and `docs/` made sense for a real MERN application and actually matched everything documented in the `README.md`.
 
 CodeZero walked through the codebase (running 7 repository inspection tools) and verified that the modular structure cleanly supported the full feature set: MongoDB Atlas and local development setup, role-aware Admin/Member authentication, full CRUD across projects, tasks, and bugs, the custom health score formula, the Kanban board, discussion drawer, workspace assistant, clean Vite builds (~1.2s with 0 errors), and the automated test suite. Seeing an independent structural check confirm the layout gave me confidence to lock in the architecture before focusing on deployment and edge-case fixes.
 
@@ -54,7 +54,7 @@ CodeZero walked through the codebase (running 7 repository inspection tools) and
 
 ### 3.2 Frontend UI/UX Audit & Enhancement Suggestions
 
-After verifying the overall structure, I asked CodeZero to review the frontend and suggest practical ways to make the UI/UX cleaner and more engaging. Rather than replying with generic design tips, it first inspected the actual frontend files — listing `client/src/components` and `client/src/pages`, reading `client/src/index.css`, and checking key page components.
+After verifying the overall structure, I asked CodeZero to review the frontend and suggest practical ways to make the UI/UX cleaner and more engaging. Rather than replying with generic design tips, it first inspected the actual frontend files by listing `client/src/components` and `client/src/pages`, reading `client/src/index.css`, and checking key page components.
 
 From that codebase pass, it noted what was already working well in the UI foundation (Tailwind v4 light/dark mode support, sidebar and topbar layout, the `Cmd+K` command palette, and quick-create modals) and then gave targeted suggestions tailored to SprintDesk's existing pages so improvements could be planned cleanly without rewriting working layouts.
 
@@ -87,5 +87,5 @@ Based directly on this review, I updated both the frontend (`client/src/utils/va
 
 ## 4. Key Takeaway
 
-Using CodeZero (`Code0`) directly inside VS Code gave me a fast, codebase-aware second pair of eyes at each stage — checking project structure before deploying, auditing frontend files for UI/UX gaps, separating automated test coverage from manual browser checks, and catching real login validation edge cases before shipping to Netlify and Render.
+Using CodeZero (`Code0`) directly inside VS Code gave me a fast, codebase-aware second pair of eyes at each stage: checking project structure before deploying, auditing frontend files for UI/UX gaps, separating automated test coverage from manual browser checks, and catching real login validation edge cases before shipping to Netlify and Render.
 
