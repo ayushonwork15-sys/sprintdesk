@@ -1,5 +1,16 @@
+const inputStructureClasses =
+  'w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:text-slate-500';
+
 export const inputBaseClasses =
-  'w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#1A73E8] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/15 disabled:bg-slate-50 disabled:text-slate-500';
+  `${inputStructureClasses} border-slate-200 focus:border-[#1A73E8] focus:ring-[#1A73E8]/15`;
+
+export const inputErrorClasses =
+  'border-red-500 focus:border-red-500 focus:ring-red-500/20';
+
+export const getInputClasses = (hasError, extra = '') =>
+  `${inputStructureClasses} ${
+    hasError ? inputErrorClasses : 'border-slate-200 focus:border-[#1A73E8] focus:ring-[#1A73E8]/15'
+  } ${extra}`.trim();
 
 export default function FormField({ label, htmlFor, error, required = false, hint, children }) {
   return (

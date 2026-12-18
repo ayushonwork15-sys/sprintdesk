@@ -6,7 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import Button from '../components/common/Button';
 import { BrandMark } from '../components/common/BrandLogo';
-import FormField, { inputBaseClasses } from '../components/common/FormField';
+import FormField, { getInputClasses } from '../components/common/FormField';
+import { validateEmail } from '../utils/validators';
 
 const getPasswordStrength = (pw) => {
   if (!pw) return { score: 0, label: '', color: 'bg-slate-200' };
@@ -43,15 +44,30 @@ export default function Register() {
     return <Navigate to="/dashboard" replace />;
   }
 
+  const updateField = (field) => (e) => {
+    const value = e.target.value;
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field] || errors.general) {
+      setErrors((prev) => ({ ...prev, [field]: undefined, general: undefined }));
+    }
+  };
+
+  const handleEmailBlur = () => {
+    if (!form.email.trim()) return;
+    const emailError = validateEmail(form.email);
+    if (emailError) {
+      setErrors((prev) => ({ ...prev, email: emailError }));
+    }
+  };
+
   const validate = () => {
     const next = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
       next.name = 'Full name must be at least 2 characters.';
     }
-    if (!form.email.trim()) {
-      next.email = 'Email address is required.';
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
+    const emailError = validateEmail(form.email);
+    if (emailError) {
+      next.email = emailError;
     }
     if (!form.password || form.password.length < 8) {
       next.password = 'Password must be at least 8 characters long.';
@@ -73,15 +89,23 @@ export default function Register() {
     try {
       const user = await register({
         name: form.name.trim(),
-        email: form.email.trim(),
+        email: form.email.trim().toLowerCase(),
         password: form.password,
         confirmPassword: form.confirmPassword,
       });
       toast.success(`Account created! Welcome to SprintDesk, ${user.name}.`);
       navigate('/dashboard', { replace: true });
     } catch (err) {
+      const nextErrors = { general: err.message };
+      if (Array.isArray(err.errors)) {
+        err.errors.forEach((item) => {
+          if (item?.field && item?.message && !nextErrors[item.field]) {
+            nextErrors[item.field] = item.message;
+          }
+        });
+      }
       toast.error(err.message);
-      setErrors({ general: err.message });
+      setErrors(nextErrors);
     } finally {
       setSubmitting(false);
     }
@@ -125,9 +149,10 @@ export default function Register() {
                 type="text"
                 autoComplete="name"
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={updateField('name')}
+                aria-invalid={Boolean(errors.name)}
                 placeholder="Maya Lin"
-                className={inputBaseClasses}
+                className={getInputClasses(Boolean(errors.name))}
               />
             </FormField>
 
@@ -137,9 +162,11 @@ export default function Register() {
                 type="email"
                 autoComplete="email"
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onChange={updateField('email')}
+                onBlur={handleEmailBlur}
+                aria-invalid={Boolean(errors.email)}
                 placeholder="maya@company.com"
-                className={inputBaseClasses}
+                className={getInputClasses(Boolean(errors.email))}
               />
             </FormField>
 
@@ -156,9 +183,10 @@ export default function Register() {
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
                   value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                  onChange={updateField('password')}
+                  aria-invalid={Boolean(errors.password)}
                   placeholder="Create a strong password"
-                  className={`${inputBaseClasses} pr-10`}
+                  className={getInputClasses(Boolean(errors.password), 'pr-10')}
                 />
                 <button
                   type="button"
@@ -199,9 +227,10 @@ export default function Register() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 value={form.confirmPassword}
-                onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+                onChange={updateField('confirmPassword')}
+                aria-invalid={Boolean(errors.confirmPassword)}
                 placeholder="Re-enter your password"
-                className={inputBaseClasses}
+                className={getInputClasses(Boolean(errors.confirmPassword))}
               />
             </FormField>
 

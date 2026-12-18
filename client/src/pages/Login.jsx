@@ -6,7 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import Button from '../components/common/Button';
 import { BrandMark } from '../components/common/BrandLogo';
-import FormField, { inputBaseClasses } from '../components/common/FormField';
+import FormField, { getInputClasses } from '../components/common/FormField';
+import { validateEmail } from '../utils/validators';
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth();
@@ -30,12 +31,35 @@ export default function Login() {
     setErrors((prev) => ({ ...prev, general: undefined }));
   };
 
+  const handleEmailChange = (e) => {
+    const value = e.target.value;
+    setForm((prev) => ({ ...prev, email: value }));
+    if (errors.email || errors.general) {
+      setErrors((prev) => ({ ...prev, email: undefined, general: undefined }));
+    }
+  };
+
+  const handleEmailBlur = () => {
+    if (!form.email.trim()) return;
+    const emailError = validateEmail(form.email);
+    if (emailError) {
+      setErrors((prev) => ({ ...prev, email: emailError }));
+    }
+  };
+
+  const handlePasswordChange = (e) => {
+    const value = e.target.value;
+    setForm((prev) => ({ ...prev, password: value }));
+    if (errors.password || errors.general) {
+      setErrors((prev) => ({ ...prev, password: undefined, general: undefined }));
+    }
+  };
+
   const validate = () => {
     const next = {};
-    if (!form.email.trim()) {
-      next.email = 'Email address is required.';
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
+    const emailError = validateEmail(form.email);
+    if (emailError) {
+      next.email = emailError;
     }
     if (!form.password) {
       next.password = 'Password is required.';
@@ -51,15 +75,23 @@ export default function Login() {
     setSubmitting(true);
     try {
       const user = await login({
-        email: form.email.trim(),
+        email: form.email.trim().toLowerCase(),
         password: form.password,
         loginAs,
       });
       toast.success(`Welcome back, ${user.name}!`);
       navigate(from, { replace: true });
     } catch (err) {
+      const nextErrors = { general: err.message };
+      if (Array.isArray(err.errors)) {
+        err.errors.forEach((item) => {
+          if (item?.field && item?.message && !nextErrors[item.field]) {
+            nextErrors[item.field] = item.message;
+          }
+        });
+      }
       toast.error(err.message);
-      setErrors({ general: err.message });
+      setErrors(nextErrors);
     } finally {
       setSubmitting(false);
     }
@@ -143,9 +175,11 @@ export default function Login() {
                 type="email"
                 autoComplete="email"
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onChange={handleEmailChange}
+                onBlur={handleEmailBlur}
+                aria-invalid={Boolean(errors.email)}
                 placeholder={loginAs === 'Admin' ? 'admin@company.com' : 'member@company.com'}
-                className={inputBaseClasses}
+                className={getInputClasses(Boolean(errors.email))}
               />
             </FormField>
 
@@ -156,9 +190,10 @@ export default function Login() {
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                  onChange={handlePasswordChange}
+                  aria-invalid={Boolean(errors.password)}
                   placeholder="Enter your password"
-                  className={`${inputBaseClasses} pr-10`}
+                  className={getInputClasses(Boolean(errors.password), 'pr-10')}
                 />
                 <button
                   type="button"

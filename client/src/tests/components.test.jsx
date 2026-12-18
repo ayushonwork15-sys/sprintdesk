@@ -9,9 +9,11 @@ import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { buildCsvString } from '../utils/exportCsv';
 import { getInitials, describeActivity } from '../utils/formatters';
 
+const mockLogin = vi.fn();
+
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
-    login: vi.fn(),
+    login: mockLogin,
     isAuthenticated: false,
     user: null,
     loading: false,
@@ -47,6 +49,31 @@ describe('SprintDesk Frontend UI & Utility Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /sign in as member/i }));
     expect(screen.getByText(/email address is required/i)).toBeInTheDocument();
     expect(screen.getByText(/password is required/i)).toBeInTheDocument();
+    expect(mockLogin).not.toHaveBeenCalled();
+  });
+
+  it('blocks login submission and flags invalid email formats on the Login page', () => {
+    mockLogin.mockClear();
+    render(
+      <MemoryRouter>
+        <Login />
+      </MemoryRouter>
+    );
+
+    const emailInput = screen.getByLabelText(/work email/i);
+    const passwordInput = screen.getByLabelText(/^password/i);
+    const submitBtn = screen.getByRole('button', { name: /sign in as admin/i });
+
+    fireEvent.change(passwordInput, { target: { value: 'Password123!' } });
+
+    for (const badEmail of ['invalid-email', 'user@@gmail.com', 'user@gmail.c', 'user@gmail..com', 'user@gmail.123']) {
+      fireEvent.change(emailInput, { target: { value: badEmail } });
+      fireEvent.click(submitBtn);
+      expect(emailInput).toHaveAttribute('aria-invalid', 'true');
+      expect(screen.getByText(/please enter a valid email address/i)).toBeInTheDocument();
+    }
+
+    expect(mockLogin).not.toHaveBeenCalled();
   });
 
   it('generates RFC-4180 escaped CSV and neutralizes formula injection', () => {

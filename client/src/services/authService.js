@@ -3,10 +3,16 @@ import api from './api';
 export const authService = {
   async register(payload) {
     const { data } = await api.post('/auth/register', payload);
+    if (!data?.success || !data?.data?.token || !data?.data?.user) {
+      throw new Error(data?.message || 'Unexpected registration response from server.');
+    }
     return data.data;
   },
   async login(payload) {
     const { data } = await api.post('/auth/login', payload);
+    if (!data?.success || !data?.data?.token || !data?.data?.user) {
+      throw new Error(data?.message || 'Unexpected login response from server.');
+    }
     return data.data;
   },
   async getMe() {

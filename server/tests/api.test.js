@@ -81,6 +81,50 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(res.body.success).toBe(false);
     });
 
+    test('4b. Malformed emails and altered Gmail variants are strictly rejected on login', async () => {
+      await registerUser({ name: 'Gmail User', email: 'testuser15@gmail.com' });
+
+      // Altered Gmail addresses must NOT silently normalize to the registered account
+      for (const altered of [
+        'test.user15@gmail.com',
+        'testuser15+fake@gmail.com',
+        'testuser15@googlemail.com',
+      ]) {
+        const res = await request(app).post('/api/auth/login').send({
+          email: altered,
+          password: 'Password123!',
+        });
+        expect(res.status).toBe(401);
+        expect(res.body.success).toBe(false);
+      }
+
+      // Malformed email formats and non-string payloads must be rejected with 400
+      for (const invalid of [
+        'not-an-email',
+        'test@@gmail.com',
+        'test@gmail..com',
+        'test@gmail.c',
+        'test@gmail.123',
+        '.test@gmail.com',
+        { $ne: null },
+      ]) {
+        const res = await request(app).post('/api/auth/login').send({
+          email: invalid,
+          password: 'Password123!',
+        });
+        expect(res.status).toBe(400);
+        expect(res.body.success).toBe(false);
+      }
+
+      // Exact registered email (case-insensitive) still signs in cleanly
+      const validRes = await request(app).post('/api/auth/login').send({
+        email: 'TestUser15@gmail.com',
+        password: 'Password123!',
+      });
+      expect(validRes.status).toBe(200);
+      expect(validRes.body.data.token).toBeTruthy();
+    });
+
     test('5. Protected endpoint without JWT returns 401 Unauthorized', async () => {
       const res = await request(app).get('/api/projects');
       expect(res.status).toBe(401);

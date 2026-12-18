@@ -205,6 +205,7 @@ html.dark .text-amber-800 {
 html.dark .text-orange-700 {
   color: #FCAD70 !important;
 }
+html.dark .text-red-600,
 html.dark .text-red-700,
 html.dark .text-red-800,
 html.dark .text-red-900 {
@@ -262,6 +263,11 @@ html.dark input:disabled,
 html.dark select:disabled {
   background-color: #28292D !important;
   color: #80868B !important;
+}
+html.dark input[aria-invalid="true"],
+html.dark select[aria-invalid="true"],
+html.dark textarea[aria-invalid="true"] {
+  border-color: #F28B82 !important;
 }
 html.dark .composer-input,
 .composer-input {

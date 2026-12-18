@@ -1,6 +1,14 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+const normalizeApiBaseUrl = (rawUrl) => {
+  const trimmed = (rawUrl || '').trim().replace(/\/+$/, '');
+  if (!trimmed) {
+    return 'http://localhost:5001/api';
+  }
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+};
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 const TOKEN_STORAGE_KEY = 'sprintdesk_token';
 
@@ -14,7 +22,7 @@ export const clearStoredToken = () => localStorage.removeItem(TOKEN_STORAGE_KEY)
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -44,8 +52,10 @@ api.interceptors.response.use(
 
     const message =
       error.response?.data?.message ||
-      (error.code === 'ERR_NETWORK'
-        ? 'Unable to reach SprintDesk API server. Please ensure the backend is running.'
+      (error.code === 'ECONNABORTED'
+        ? 'The API server took too long to respond (Render free tier may be waking up). Please try again in a few seconds.'
+        : error.code === 'ERR_NETWORK'
+        ? 'Unable to reach SprintDesk API server. Check VITE_API_URL, CORS (CLIENT_URL), and ensure the backend is online.'
         : error.message || 'An unexpected error occurred.');
 
     const normalizedError = new Error(message);
