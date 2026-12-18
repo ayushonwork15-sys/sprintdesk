@@ -9,9 +9,9 @@
 [![Express 4](https://img.shields.io/badge/Express-4.21-202124?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas_%2B_Mongoose_8-34A853?style=flat-square&logo=mongodb&logoColor=white)](https://mongoosejs.com/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-1A73E8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Tests: 29 Passing](https://img.shields.io/badge/Tests-29_Passing-34A853?style=flat-square&logo=jest&logoColor=white)](./docs/TESTING.md)
+[![Tests: 31 Passing](https://img.shields.io/badge/Tests-31_Passing-34A853?style=flat-square&logo=jest&logoColor=white)](./docs/TESTING.md)
 
-[The Problem](#the-problem-sprintdesk-solves) · [Features & Workflows](#core-features-and-user-workflows) · [Tech Stack & Tools](#frameworks-libraries-and-tools) · [Screenshots](#screenshots) · [Design Decisions](./docs/design-decisions.md) · [Setup](#getting-started) · [Testing](#testing)
+[The Problem](#the-problem-sprintdesk-solves) · [Features & Workflows](#core-features-and-user-workflows) · [Tech Stack & Tools](#frameworks-libraries-and-tools) · [Screenshots](#screenshots) · [Design Decisions](./docs/design-decisions.md) · [Code0 Review](./docs/code0.md) · [Setup](#getting-started) · [Testing](#testing)
 
 <br />
 
@@ -237,7 +237,8 @@ sprintdesk/
 │   ├── ARCHITECTURE.md                # Architecture diagrams, ERD & security design
 │   ├── TESTING.md                     # Test guide & manual QA checklist
 │   ├── design-decisions.md            # Step-by-step build process, tech choices & debugging log
-│   └── screenshots/                   # Live captured application screenshots
+│   ├── code0.md                       # Code0 (CodeZero) VS Code planning, review & test log
+│   └── screenshots/                   # Live captured application & Code0 screenshots
 ├── server/
 │   ├── .env.example
 │   ├── app.js                         # Express app factory (used by server.js & Supertest)
@@ -390,7 +391,7 @@ Open **http://localhost:5173** and register your first account (automatically gi
 ## Testing
 
 ```bash
-# Run all 29 tests (22 backend + 7 frontend)
+# Run all 31 tests (23 backend + 8 frontend)
 npm test
 
 # Or run individually
@@ -402,11 +403,11 @@ npm run build:client
 ```
 
 ### Verified Results
-- **Backend (`npm run test:server`):** `2 suites passed, 22/22 tests passed` — covers auth, Admin/Member login role check, Admin-only task assignment, project isolation (`403`), task Kanban status updates, bug reporting/resolution, comments, Workspace Assistant RBAC isolation, dashboard analytics, validation (`400`), missing resources (`404`), and health score unit tests.
-- **Frontend (`npm run test:client`):** `1 file passed, 7/7 tests passed` — covers `Badge`, `HealthGauge`, `Login` role switcher & validation, CSV formula-injection sanitization, formatters, Dark Mode persistence, and `MarkdownMessage`.
+- **Backend (`npm run test:server`):** `2 suites passed, 23/23 tests passed` — covers auth, strict email validation (rejecting malformed inputs & altered Gmail variants), Admin/Member login role check, Admin-only task assignment, project isolation (`403`), task Kanban status updates, bug reporting/resolution, comments, Workspace Assistant RBAC isolation, dashboard analytics, validation (`400`), missing resources (`404`), and health score unit tests.
+- **Frontend (`npm run test:client`):** `1 file passed, 8/8 tests passed` — covers `Badge`, `HealthGauge`, `Login` role switcher & strict email validation, CSV formula-injection sanitization, formatters, Dark Mode persistence, and `MarkdownMessage`.
 - **Vite Build (`npm run build:client`):** Builds cleanly in ~`1.2s` with `0` errors.
 
-See [`docs/TESTING.md`](./docs/TESTING.md) for the full test breakdown and manual QA steps.
+See [`docs/TESTING.md`](./docs/TESTING.md) for the full test breakdown and manual QA steps, and [`docs/code0.md`](./docs/code0.md) for the CodeZero VS Code review & verification screenshots.
 
 ### Validation, Error Handling and Debugging
 
