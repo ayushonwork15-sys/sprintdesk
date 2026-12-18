@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7.5" fill="#FFFFFF" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.75" stroke="#DADCE0" stroke-width="1.5" />
+  <!-- Row 1: Google Blue + Google Red -->
+  <rect x="6" y="7.5" width="12.5" height="4" rx="2" fill="#4285F4" />
+  <rect x="20.5" y="7.5" width="5.5" height="4" rx="2" fill="#EA4335" />
+  <!-- Row 2: Google Yellow -->
+  <rect x="9.5" y="14" width="16.5" height="4" rx="2" fill="#FBBC04" />
+  <!-- Row 3: Google Blue + Google Green -->
+  <rect x="6" y="20.5" width="5.5" height="4" rx="2" fill="#4285F4" />
+  <rect x="13.5" y="20.5" width="12.5" height="4" rx="2" fill="#34A853" />
+</svg>
