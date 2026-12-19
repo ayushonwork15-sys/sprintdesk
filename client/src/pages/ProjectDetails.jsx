@@ -226,7 +226,6 @@ export default function ProjectDetails() {
         }
       />
 
-      {/* Top Meta & Project Health Analytics */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -287,7 +286,6 @@ export default function ProjectDetails() {
           </div>
         </Card>
 
-        {/* Custom Project Health Score Card */}
         <Card className="flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -360,7 +358,6 @@ export default function ProjectDetails() {
         </Card>
       </div>
 
-      {/* Tabs Navigation */}
       <div className="border-b border-slate-200 flex items-center gap-1 overflow-x-auto">
         {tabs.map(({ id: tabId, label, icon: Icon }) => (
           <button
@@ -379,7 +376,6 @@ export default function ProjectDetails() {
         ))}
       </div>
 
-      {/* Tab Content: Tasks */}
       {activeTab === 'tasks' && (
         <div>
           {(project.tasks || []).length === 0 ? (
@@ -481,7 +477,6 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      {/* Tab Content: Bugs */}
       {activeTab === 'bugs' && (
         <div>
           {(project.bugs || []).length === 0 ? (
@@ -573,7 +568,6 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      {/* Tab Content: Team Members */}
       {activeTab === 'team' && (
         <div className="space-y-4">
           {project.canManage && (
@@ -640,7 +634,6 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      {/* Tab Content: Project Activity */}
       {activeTab === 'activity' && (
         <Card padding="p-0" className="divide-y divide-slate-100">
           {(project.recentActivities || []).length === 0 ? (
@@ -664,7 +657,6 @@ export default function ProjectDetails() {
         </Card>
       )}
 
-      {/* Modals */}
       <ProjectFormModal
         isOpen={editProjectOpen}
         onClose={() => setEditProjectOpen(false)}

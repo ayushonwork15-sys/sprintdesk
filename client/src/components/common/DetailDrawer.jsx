@@ -97,7 +97,6 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
         aria-label={`${entityType} details and discussion`}
         className="animate-drawer-in w-full max-w-xl bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col"
       >
-        {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-wrap">
             <Badge tone={isTask ? 'purple' : 'red'}>{entityType}</Badge>
@@ -131,7 +130,6 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
           </div>
         </div>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-slate-900 leading-snug">
@@ -142,7 +140,6 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
             </p>
           </div>
 
-          {/* Metadata Grid */}
           <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50/90 border border-slate-100 text-xs">
             <div className="space-y-1">
               <p className="text-slate-400 font-medium inline-flex items-center gap-1.5">
@@ -188,7 +185,6 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
             </div>
           </div>
 
-          {/* Discussion Thread */}
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div className="flex items-center gap-2">
@@ -251,7 +247,6 @@ export default function DetailDrawer({ isOpen, onClose, entityType, item, onEdit
           </div>
         </div>
 
-        {/* Sticky Comment Composer */}
         <form
           onSubmit={handlePostComment}
           className="px-6 py-4 border-t border-slate-200 bg-slate-50/70 space-y-2.5"

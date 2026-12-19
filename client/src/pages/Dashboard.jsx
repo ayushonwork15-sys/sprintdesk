@@ -266,9 +266,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      {/* 1. Executive Workspace Command Hero */}
       <Card padding="p-0" className="overflow-hidden">
-        {/* Signature 4-Color Google Accent Hairline */}
         <div className="h-[3px] w-full grid grid-cols-4">
           <div className="bg-[#4285F4]" />
           <div className="bg-[#EA4335]" />
@@ -336,7 +334,6 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Right: Live Portfolio Health Gauge */}
           <div className="flex items-center gap-5 px-5 py-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 shrink-0">
             <HealthGauge score={portfolioHealth.score} status={portfolioHealth.status} size={96} />
             <div className="space-y-1.5">
@@ -354,7 +351,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Integrated Critical Alert Strip (if any critical open bugs exist) */}
         {bugs.criticalOpen > 0 && (
           <div className="px-6 py-3 bg-red-50 border-t border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -376,7 +372,6 @@ export default function Dashboard() {
         )}
       </Card>
 
-      {/* 2. Bento KPI Metric Strip with Live Segmented Micro-Bars */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <BentoKpiCard
           title="Projects"
@@ -447,7 +442,6 @@ export default function Dashboard() {
         />
       </div>
 
-      {/* 3. Analytics Row: 7-Day Task Velocity (Area/Bar Toggle) + Interactive Task Status Donut */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 flex flex-col justify-between">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -553,7 +547,6 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        {/* Task Status Donut with Center KPI Counter + Stat Breakdown */}
         <Card className="flex flex-col justify-between">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">Workflow Distribution</h2>
@@ -628,7 +621,6 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* 4. Portfolio Health & Delivery Matrix + Bug Severity Meter Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2" padding="p-0">
           <div className="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -762,7 +754,6 @@ export default function Dashboard() {
           )}
         </Card>
 
-        {/* Bug Severity Interactive Meter Card */}
         <Card className="flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5">
@@ -831,9 +822,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* 5. Action Center: Overdue Quick-Resolve Queue + Connected Activity Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Overdue Action Queue */}
         <Card padding="p-0" className="overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <div>
@@ -903,7 +892,6 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        {/* Connected Activity Timeline */}
         <Card padding="p-0" className="overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <div>
@@ -956,7 +944,6 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Quick Action Modals directly from Dashboard */}
       <ProjectFormModal
         isOpen={projectModalOpen}
         onClose={() => setProjectModalOpen(false)}

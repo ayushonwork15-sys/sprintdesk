@@ -35,11 +35,9 @@ export default function App() {
             }}
           />
           <Routes>
-            {/* Public Auth Routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Protected Application Routes */}
             <Route
               element={
                 <ProtectedRoute>
@@ -58,7 +56,6 @@ export default function App() {
               <Route path="/settings" element={<Settings />} />
             </Route>
 
-            {/* Default Redirects */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

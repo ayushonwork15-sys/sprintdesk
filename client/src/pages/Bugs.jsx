@@ -148,7 +148,6 @@ export default function Bugs() {
         }
       />
 
-      {/* Critical Open Bug Alert Banner */}
       {criticalOpenBugs.length > 0 && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-[#EA4335] shrink-0 mt-0.5" />
@@ -165,7 +164,6 @@ export default function Bugs() {
         </div>
       )}
 
-      {/* Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <Card padding="p-4">
           <p className="text-xs font-medium text-slate-500">Total Shown</p>
@@ -185,7 +183,6 @@ export default function Bugs() {
         </Card>
       </div>
 
-      {/* Quick Triage Filter Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="flex items-center gap-2 flex-wrap">
           {[
@@ -229,7 +226,6 @@ export default function Bugs() {
         </button>
       </div>
 
-      {/* Filters */}
       <Card padding="p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="relative lg:col-span-2">

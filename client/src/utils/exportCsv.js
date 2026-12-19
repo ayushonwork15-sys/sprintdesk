@@ -1,7 +1,6 @@
 const escapeCsvCell = (value) => {
   if (value === null || value === undefined) return '';
   let str = String(value);
-  // Mitigate spreadsheet formula injection in exported CSV files
   if (/^[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }

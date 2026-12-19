@@ -13,7 +13,6 @@ const startServer = async () => {
       throw new Error('JWT_SECRET must be configured in server/.env (at least 16 characters).');
     }
 
-    // Wait for MongoDB connection before accepting HTTP requests
     await connectDB();
 
     const server = app.listen(PORT, HOST, () => {

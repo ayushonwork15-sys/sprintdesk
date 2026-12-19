@@ -1,5 +1,3 @@
-// Strict RFC-aligned email pattern matching backend authValidator & User schema.
-// Rejects spaces, multiple '@', consecutive dots, leading/trailing dots, and invalid TLDs.
 export const EMAIL_REGEX =
   /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,24}$/;
 

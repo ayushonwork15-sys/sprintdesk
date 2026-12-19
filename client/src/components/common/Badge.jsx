@@ -9,26 +9,20 @@ const TONES = {
 };
 
 const VALUE_TONE_MAP = {
-  // Project Statuses
   Active: 'purple',
   Completed: 'green',
   'On Hold': 'amber',
-  // Task Statuses
   'To Do': 'neutral',
   'In Progress': 'blue',
   Done: 'green',
-  // Task Priorities
   Low: 'neutral',
   Medium: 'amber',
   High: 'orange',
-  // Bug Severities & Statuses
   Critical: 'red',
   Open: 'red',
   Resolved: 'green',
-  // Roles
   Admin: 'purple',
   Member: 'neutral',
-  // Health
   Healthy: 'green',
   'Needs Attention': 'amber',
   'At Risk': 'red',

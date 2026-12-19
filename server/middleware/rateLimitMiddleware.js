@@ -2,7 +2,6 @@ const { rateLimit } = require('express-rate-limit');
 
 const skipInTest = () => process.env.NODE_ENV === 'test';
 
-// Strict brute-force protection for public auth endpoints
 const authRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 30,
@@ -15,7 +14,6 @@ const authRateLimiter = rateLimit({
   },
 });
 
-// General API protection against abuse
 const apiRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 500,
@@ -28,7 +26,6 @@ const apiRateLimiter = rateLimit({
   },
 });
 
-// Dedicated rate limiter for AI Copilot chat endpoint
 const aiRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 40,

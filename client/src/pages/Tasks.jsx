@@ -232,7 +232,6 @@ export default function Tasks() {
         }
       />
 
-      {/* Quick Filter Pills */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div className="flex items-center gap-2 flex-wrap">
           <button
@@ -290,7 +289,6 @@ export default function Tasks() {
         </button>
       </div>
 
-      {/* Filter Controls */}
       <Card padding="p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-3">
           <div className="relative xl:col-span-2">

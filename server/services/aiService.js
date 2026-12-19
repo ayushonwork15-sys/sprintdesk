@@ -107,7 +107,6 @@ const buildWorkspaceContext = async (user) => {
       reportedBy: b.reportedBy?.name || 'Unknown',
     }));
 
-  // Compute workload map across accessible projects
   const workloadMap = new Map();
   for (const t of tasks) {
     const name = t.assignedTo?.name || 'Unassigned';
@@ -238,7 +237,6 @@ const callGeminiApi = async ({ message, history = [], workspaceContext }) => {
     const errMsg = data?.error?.message || `Gemini API returned HTTP ${response.status}`;
     lastError = new Error(errMsg);
 
-    // If authentication or invalid key error, stop trying fallback models immediately
     if (response.status === 400 || response.status === 401 || response.status === 403) {
       break;
     }
@@ -247,7 +245,6 @@ const callGeminiApi = async ({ message, history = [], workspaceContext }) => {
   throw lastError || new Error('Unable to generate response from Gemini API.');
 };
 
-// Honest deterministic DB-grounded assistant used only when GEMINI_API_KEY is not configured yet
 const generateLocalWorkspaceReply = ({ message, workspaceContext }) => {
   const q = message.toLowerCase();
   const { stats, projects, overdueTasks, openBugs, workload, viewer } = workspaceContext;

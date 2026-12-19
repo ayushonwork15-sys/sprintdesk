@@ -1,6 +1,5 @@
 const { body } = require('express-validator');
 
-// Strict RFC-aligned email pattern (rejects consecutive dots, double @, 1-char or numeric TLDs)
 const STRICT_EMAIL_REGEX =
   /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,24}$/;
 
@@ -17,8 +16,6 @@ const validateEmailField = () =>
     .withMessage('Please provide a valid email address')
     .matches(STRICT_EMAIL_REGEX)
     .withMessage('Please provide a valid email address')
-    // Lowercase only: do NOT use normalizeEmail(), which strips Gmail dots/+subaddresses
-    // and would allow altered emails like a.y.u.s.h@gmail.com or user+fake@gmail.com to log in.
     .customSanitizer((value) => value.toLowerCase());
 
 const registerValidator = [

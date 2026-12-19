@@ -1,27 +1,3 @@
-/**
- * Custom Project Health Analytics Service
- *
- * Formula:
- *   Health Score = (0.6 * C) + (0.2 * D) + (0.2 * B)
- *
- * Where:
- *   C = percentage of completed tasks (status === 'Done')
- *   D = percentage of tasks that are NOT overdue (dueDate in past & status !== 'Done')
- *   B = percentage of bugs that are NOT both Critical and Open
- *
- * Assumptions & Safe Edge-Case Handling:
- *   - This is a custom, explainable SprintDesk engineering metric (not an industry-standard index).
- *   - If a project has 0 tasks, C and D default to 100 (no overdue or incomplete work yet).
- *   - If a project has 0 bugs, B defaults to 100 (no critical open defects).
- *   - Tasks without a dueDate are treated as not overdue.
- *   - Scores are clamped to [0, 100] and rounded to the nearest integer.
- *
- * Interpretation:
- *   80-100: Healthy
- *   60-79:  Needs Attention
- *   0-59:   At Risk
- */
-
 const isTaskOverdue = (task, now = new Date()) => {
   if (!task || !task.dueDate || task.status === 'Done') {
     return false;

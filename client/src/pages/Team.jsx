@@ -63,7 +63,6 @@ export default function Team() {
         subtitle="Workspace engineers, project memberships, workload summary, and role permissions."
       />
 
-      {/* Search & Filter */}
       <Card padding="p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">

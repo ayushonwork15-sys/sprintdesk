@@ -84,7 +84,6 @@ describe('SprintDesk REST API Integration Suite', () => {
     test('4b. Malformed emails and altered Gmail variants are strictly rejected on login', async () => {
       await registerUser({ name: 'Gmail User', email: 'testuser15@gmail.com' });
 
-      // Altered Gmail addresses must NOT silently normalize to the registered account
       for (const altered of [
         'test.user15@gmail.com',
         'testuser15+fake@gmail.com',
@@ -98,7 +97,6 @@ describe('SprintDesk REST API Integration Suite', () => {
         expect(res.body.success).toBe(false);
       }
 
-      // Malformed email formats and non-string payloads must be rejected with 400
       for (const invalid of [
         'not-an-email',
         'test@@gmail.com',
@@ -116,7 +114,6 @@ describe('SprintDesk REST API Integration Suite', () => {
         expect(res.body.success).toBe(false);
       }
 
-      // Exact registered email (case-insensitive) still signs in cleanly
       const validRes = await request(app).post('/api/auth/login').send({
         email: 'TestUser15@gmail.com',
         password: 'Password123!',
@@ -159,7 +156,6 @@ describe('SprintDesk REST API Integration Suite', () => {
 
   describe('Projects, Access Control, Tasks, Bugs & Dashboard', () => {
     const setupTwoUsers = async () => {
-      // First user is Admin; second and third are Members so we can test member isolation cleanly
       const admin = await registerUser({ name: 'Workspace Admin', email: 'admin@sprintdesk.io' });
       const memberA = await registerUser({ name: 'Member Alpha', email: 'alpha@sprintdesk.io' });
       const memberB = await registerUser({ name: 'Member Beta', email: 'beta@sprintdesk.io' });
@@ -223,7 +219,6 @@ describe('SprintDesk REST API Integration Suite', () => {
         });
       const projectId = projectRes.body.data._id;
 
-      // Admin assigns a task to project member userA
       const createTaskRes = await request(app)
         .post('/api/tasks')
         .set('Authorization', `Bearer ${adminToken}`)
@@ -249,7 +244,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(patchRes.status).toBe(200);
       expect(patchRes.body.data.status).toBe('Done');
 
-      // Verify persistence on GET
       const fetchRes = await request(app)
         .get(`/api/tasks/${taskId}`)
         .set('Authorization', `Bearer ${tokenA}`);
@@ -269,13 +263,11 @@ describe('SprintDesk REST API Integration Suite', () => {
         });
       const projectId = projectRes.body.data._id;
 
-      // Member B tries to read Member A's private project
       const getRes = await request(app)
         .get(`/api/projects/${projectId}`)
         .set('Authorization', `Bearer ${tokenB}`);
       expect(getRes.status).toBe(403);
 
-      // Member B tries to create a task in Member A's private project
       const taskRes = await request(app)
         .post('/api/tasks')
         .set('Authorization', `Bearer ${tokenB}`)
@@ -285,7 +277,6 @@ describe('SprintDesk REST API Integration Suite', () => {
         });
       expect(taskRes.status).toBe(403);
 
-      // Member B tries to delete Member A's project
       const deleteRes = await request(app)
         .delete(`/api/projects/${projectId}`)
         .set('Authorization', `Bearer ${tokenB}`);
@@ -319,7 +310,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(bugRes.body.data.severity).toBe('Critical');
       expect(bugRes.body.data.status).toBe('Open');
 
-      // Check real MongoDB-backed Dashboard stats
       const statsRes = await request(app)
         .get('/api/dashboard/stats')
         .set('Authorization', `Bearer ${tokenA}`);
@@ -330,7 +320,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(statsRes.body.data.bugs.criticalOpen).toBe(1);
       expect(statsRes.body.data.recentActivities.length).toBeGreaterThan(0);
 
-      // Resolve bug via PATCH
       const resolveRes = await request(app)
         .patch(`/api/bugs/${bugRes.body.data._id}/status`)
         .set('Authorization', `Bearer ${tokenA}`)
@@ -339,7 +328,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(resolveRes.status).toBe(200);
       expect(resolveRes.body.data.status).toBe('Resolved');
 
-      // Verify activity log recorded BUG_RESOLVED
       const actRes = await request(app)
         .get('/api/activity')
         .set('Authorization', `Bearer ${tokenA}`);
@@ -377,32 +365,27 @@ describe('SprintDesk REST API Integration Suite', () => {
         });
       const projectId = projectRes.body.data._id;
 
-      // Owner adds Member B
       const addRes = await request(app)
         .post(`/api/projects/${projectId}/members`)
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ userId: userB._id });
       expect(addRes.status).toBe(200);
 
-      // Member B can now view the project and create tasks inside it
       const getAsMember = await request(app)
         .get(`/api/projects/${projectId}`)
         .set('Authorization', `Bearer ${tokenB}`);
       expect(getAsMember.status).toBe(200);
 
-      // Member B still cannot delete the project (owner/Admin only)
       const deleteAsMember = await request(app)
         .delete(`/api/projects/${projectId}`)
         .set('Authorization', `Bearer ${tokenB}`);
       expect(deleteAsMember.status).toBe(403);
 
-      // Owner removes Member B
       const removeRes = await request(app)
         .delete(`/api/projects/${projectId}/members/${userB._id}`)
         .set('Authorization', `Bearer ${tokenA}`);
       expect(removeRes.status).toBe(200);
 
-      // Member B loses access immediately
       const getAfterRemove = await request(app)
         .get(`/api/projects/${projectId}`)
         .set('Authorization', `Bearer ${tokenB}`);
@@ -454,14 +437,12 @@ describe('SprintDesk REST API Integration Suite', () => {
         .send({ title: 'Review API contract', project: projectId });
       const taskId = taskRes.body.data._id;
 
-      // Non-member cannot comment
       const blockedComment = await request(app)
         .post('/api/comments')
         .set('Authorization', `Bearer ${tokenB}`)
         .send({ entityType: 'Task', entityId: taskId, body: 'Unauthorized note' });
       expect(blockedComment.status).toBe(403);
 
-      // Owner posts a comment
       const postRes = await request(app)
         .post('/api/comments')
         .set('Authorization', `Bearer ${tokenA}`)
@@ -470,7 +451,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(postRes.body.data.body).toBe('Looks solid, ready for QA.');
       const commentId = postRes.body.data._id;
 
-      // Add Member B, who can now read comments but cannot delete Member A's comment
       await request(app)
         .post(`/api/projects/${projectId}/members`)
         .set('Authorization', `Bearer ${tokenA}`)
@@ -487,7 +467,6 @@ describe('SprintDesk REST API Integration Suite', () => {
         .set('Authorization', `Bearer ${tokenB}`);
       expect(forbiddenDelete.status).toBe(403);
 
-      // Author deletes their own comment
       const deleteRes = await request(app)
         .delete(`/api/comments/${commentId}`)
         .set('Authorization', `Bearer ${tokenA}`);
@@ -497,7 +476,6 @@ describe('SprintDesk REST API Integration Suite', () => {
     test('16. Only Admin can assign/reassign tasks and loginAs enforces Admin vs Member portal', async () => {
       const { adminToken, tokenA, userA } = await setupTwoUsers();
 
-      // Role-aware login check: Member cannot sign in via Admin Login portal
       const wrongPortalRes = await request(app).post('/api/auth/login').send({
         email: 'alpha@sprintdesk.io',
         password: 'Password123!',
@@ -505,7 +483,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       });
       expect(wrongPortalRes.status).toBe(403);
 
-      // Member succeeds via Member Login portal
       const rightPortalRes = await request(app).post('/api/auth/login').send({
         email: 'alpha@sprintdesk.io',
         password: 'Password123!',
@@ -513,7 +490,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       });
       expect(rightPortalRes.status).toBe(200);
 
-      // Admin cannot sign in via Member Login portal
       const adminWrongPortal = await request(app).post('/api/auth/login').send({
         email: 'admin@sprintdesk.io',
         password: 'Password123!',
@@ -521,21 +497,18 @@ describe('SprintDesk REST API Integration Suite', () => {
       });
       expect(adminWrongPortal.status).toBe(403);
 
-      // Create a project as Member A
       const projRes = await request(app)
         .post('/api/projects')
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ name: 'RBAC Task Assignment', deadline: '2026-12-30' });
       const projectId = projRes.body.data._id;
 
-      // Member A cannot assign a task on create
       const memberAssignCreate = await request(app)
         .post('/api/tasks')
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ title: 'Blocked assign', project: projectId, assignedTo: userA._id });
       expect(memberAssignCreate.status).toBe(403);
 
-      // Member A CAN create an unassigned task
       const unassignedCreate = await request(app)
         .post('/api/tasks')
         .set('Authorization', `Bearer ${tokenA}`)
@@ -543,14 +516,12 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(unassignedCreate.status).toBe(201);
       const taskId = unassignedCreate.body.data._id;
 
-      // Member A cannot assign via PUT update
       const memberAssignUpdate = await request(app)
         .put(`/api/tasks/${taskId}`)
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ assignedTo: userA._id });
       expect(memberAssignUpdate.status).toBe(403);
 
-      // Admin CAN assign the task via PUT update
       const adminAssignUpdate = await request(app)
         .put(`/api/tasks/${taskId}`)
         .set('Authorization', `Bearer ${adminToken}`)
@@ -567,18 +538,15 @@ describe('SprintDesk REST API Integration Suite', () => {
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ name: 'TopSecret Quantum Engine', deadline: '2026-12-31' });
 
-      // Unauthenticated request rejected
       const unauth = await request(app).get('/api/ai/status');
       expect(unauth.status).toBe(401);
 
-      // Empty message rejected with 400
       const emptyMsg = await request(app)
         .post('/api/ai/chat')
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ message: '   ' });
       expect(emptyMsg.status).toBe(400);
 
-      // Member A sees their project in AI status & chat
       const statusA = await request(app)
         .get('/api/ai/status')
         .set('Authorization', `Bearer ${tokenA}`);
@@ -592,7 +560,6 @@ describe('SprintDesk REST API Integration Suite', () => {
       expect(chatA.status).toBe(200);
       expect(chatA.body.data.reply).toContain('TopSecret Quantum Engine');
 
-      // Member B must NEVER see Member A's private project in AI context or reply
       const chatB = await request(app)
         .post('/api/ai/chat')
         .set('Authorization', `Bearer ${tokenB}`)

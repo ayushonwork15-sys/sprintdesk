@@ -71,7 +71,6 @@ export default function AppLayout() {
   const [notifications, setNotifications] = useState([]);
   const [notifLoading, setNotifLoading] = useState(false);
 
-  // Global Quick-Create Modals
   const [quickProjects, setQuickProjects] = useState([]);
   const [quickTeam, setQuickTeam] = useState([]);
   const [activeQuickModal, setActiveQuickModal] = useState(null); // 'project' | 'task' | 'bug' | null
@@ -84,7 +83,6 @@ export default function AppLayout() {
     setSidebarOpen(false);
   }, [location.pathname]);
 
-  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const handleShortcut = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -134,7 +132,6 @@ export default function AppLayout() {
       setQuickProjects(projRes.data || []);
       setQuickTeam(teamRes.data || []);
     } catch {
-      // keep existing state if prefetch fails
     }
     setActiveQuickModal(type);
   };
@@ -156,7 +153,6 @@ export default function AppLayout() {
 
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full bg-white">
-      {/* Brand Header */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
         <Link to="/dashboard" className="group focus:outline-none">
           <BrandLogo size={32} showSubtitle />
@@ -171,7 +167,6 @@ export default function AppLayout() {
         </button>
       </div>
 
-      {/* Grouped Navigation */}
       <nav className="flex-1 px-3 py-5 space-y-6 overflow-y-auto" aria-label="Main navigation">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
@@ -216,7 +211,6 @@ export default function AppLayout() {
         ))}
       </nav>
 
-      {/* Bottom User Card */}
       <div className="p-3 border-t border-slate-100">
         <Link
           to="/settings"
@@ -235,12 +229,10 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex">
-      {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/90 z-30">
         {renderSidebarContent()}
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-40 lg:hidden flex">
           <div
@@ -253,9 +245,7 @@ export default function AppLayout() {
         </div>
       )}
 
-      {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
-        {/* Top Navbar */}
         <header className="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -267,7 +257,6 @@ export default function AppLayout() {
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Breadcrumb Context */}
             <div className="hidden xl:flex items-center gap-2 text-sm text-slate-500 shrink-0">
               <span className="font-medium text-slate-400">Workspace</span>
               <span className="text-slate-300">/</span>
@@ -276,7 +265,6 @@ export default function AppLayout() {
               </span>
             </div>
 
-            {/* Global Command Search Trigger */}
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
@@ -293,7 +281,6 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Quick Workspace Assistant Shortcut */}
             <Link
               to="/ai"
               className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-semibold transition-colors ${
@@ -306,7 +293,6 @@ export default function AppLayout() {
               Assistant
             </Link>
 
-            {/* Global Quick Create Button */}
             <div className="relative" ref={quickAddRef}>
               <button
                 type="button"
@@ -352,7 +338,6 @@ export default function AppLayout() {
               )}
             </div>
 
-            {/* Theme Toggle (Light / Dark) */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -367,7 +352,6 @@ export default function AppLayout() {
               )}
             </button>
 
-            {/* Notifications Bell */}
             <div className="relative" ref={notifRef}>
               <button
                 type="button"
@@ -415,7 +399,6 @@ export default function AppLayout() {
               )}
             </div>
 
-            {/* User Profile Dropdown */}
             <div className="relative" ref={profileRef}>
               <button
                 type="button"
@@ -462,7 +445,6 @@ export default function AppLayout() {
           </div>
         </header>
 
-        {/* Main Content with smooth route transition */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           <div key={location.pathname} className="animate-page-in">
             <Outlet />
@@ -470,10 +452,8 @@ export default function AppLayout() {
         </main>
       </div>
 
-      {/* Global Command Palette (Cmd+K) */}
       <CommandPalette isOpen={commandOpen} onClose={() => setCommandOpen(false)} />
 
-      {/* Global Quick-Create Modals */}
       <ProjectFormModal
         isOpen={activeQuickModal === 'project'}
         onClose={() => setActiveQuickModal(null)}

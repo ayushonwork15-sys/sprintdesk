@@ -207,7 +207,6 @@ export default function AiCopilot() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-7.25rem)] min-h-[540px] relative">
-      {/* Minimal Calm Top Bar */}
       <div className="flex items-center justify-between gap-3 pb-4 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#E8F0FE] border border-[#D2E3FC] flex items-center justify-center shrink-0">
@@ -248,11 +247,9 @@ export default function AiCopilot() {
         </div>
       </div>
 
-      {/* Main Open Canvas */}
       {!hasConversation ? (
         <div className="flex-1 flex flex-col items-center justify-center px-2 sm:px-6 pb-12">
           <div className="w-full max-w-2xl mx-auto space-y-8">
-            {/* Clean Editorial Greeting */}
             <div className="space-y-2 text-left sm:text-center">
               <p className="text-sm font-medium text-slate-500">Hello, {firstName}</p>
               <h1 className="text-3xl sm:text-[38px] font-semibold tracking-tight leading-tight text-slate-900">
@@ -263,10 +260,8 @@ export default function AiCopilot() {
               </p>
             </div>
 
-            {/* Centered Floating Pill Input */}
             {renderComposer('Ask Workspace Assistant...')}
 
-            {/* Minimal Single-Row Suggestion Pills */}
             <div className="flex flex-wrap items-center justify-start sm:justify-center gap-2.5">
               {SUGGESTION_PILLS.map(({ icon: Icon, color, label, prompt }) => (
                 <button
@@ -284,7 +279,6 @@ export default function AiCopilot() {
         </div>
       ) : (
         <>
-          {/* Open Airy Reading Thread */}
           <div className="flex-1 overflow-y-auto px-2 sm:px-4 pb-8">
             <div className="max-w-3xl mx-auto space-y-8 pt-2">
               {messages.map((msg) => {
@@ -308,7 +302,6 @@ export default function AiCopilot() {
                     <div className="flex-1 min-w-0 space-y-3">
                       <MarkdownMessage content={msg.content} />
 
-                      {/* Calm Subtle Action Bar */}
                       <div className="flex items-center gap-3 pt-1 text-xs text-slate-400">
                         <button
                           type="button"
@@ -347,7 +340,6 @@ export default function AiCopilot() {
                 );
               })}
 
-              {/* Clean Minimal Thinking Indicator */}
               {sending && (
                 <div className="flex items-center gap-3.5">
                   <div className="w-7 h-7 rounded-lg bg-[#E8F0FE] border border-[#D2E3FC] flex items-center justify-center shrink-0">
@@ -366,7 +358,6 @@ export default function AiCopilot() {
             </div>
           </div>
 
-          {/* Sticky Bottom Pill Composer */}
           <div className="pt-3 shrink-0">
             <div className="max-w-3xl mx-auto space-y-2">
               {renderComposer('Ask a follow-up...')}
@@ -378,7 +369,6 @@ export default function AiCopilot() {
         </>
       )}
 
-      {/* Clean On-Demand Slide-Over Workspace Context Panel */}
       {contextOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-end bg-slate-900/30 backdrop-blur-[1px]"

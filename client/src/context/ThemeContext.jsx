@@ -53,7 +53,6 @@ export function ThemeProvider({ children }) {
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) {
-    // Safe fallback for isolated unit tests
     return { theme: 'light', isDark: false, setTheme: () => {}, toggleTheme: () => {} };
   }
   return ctx;

@@ -72,7 +72,6 @@ export default function Activity() {
         subtitle="Audit trail of backend-recorded project, task, bug, and team actions in chronological order."
       />
 
-      {/* Filters */}
       <Card padding="p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <select
@@ -173,7 +172,6 @@ export default function Activity() {
         </Card>
       )}
 
-      {/* Pagination */}
       {meta.totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-xs text-slate-500">

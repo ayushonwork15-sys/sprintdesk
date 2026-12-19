@@ -14,8 +14,6 @@ const register = asyncHandler(async (req, res) => {
     throw new AppError('An account with this email address already exists.', 409);
   }
 
-  // First registered user becomes workspace Admin; subsequent users default to Member.
-  // Never trust a client-supplied role during public self-registration.
   const userCount = await User.countDocuments();
   const role = userCount === 0 ? 'Admin' : 'Member';
 

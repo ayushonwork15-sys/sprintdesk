@@ -136,7 +136,6 @@ export default function Projects() {
         }
       />
 
-      {/* Filter & Search Bar */}
       <Card padding="p-4">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
@@ -275,7 +274,6 @@ export default function Projects() {
                       </p>
                     </Link>
 
-                    {/* Progress Bar */}
                     <div className="mt-4">
                       <div className="flex items-center justify-between text-xs mb-1.5">
                         <span className="font-medium text-slate-500">Delivery Progress</span>
@@ -290,7 +288,6 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  {/* Footer Meta */}
                   <div className="pt-4 border-t border-slate-100 space-y-3">
                     <div className="flex items-center justify-between text-xs text-slate-500">
                       <span className="inline-flex items-center gap-1.5">

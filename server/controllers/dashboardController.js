@@ -201,7 +201,6 @@ const getDashboardAnalytics = asyncHandler(async (req, res) => {
     };
   });
 
-  // 7-day task creation & completion trend based strictly on real MongoDB timestamps
   const dayBuckets = [];
   for (let offset = 6; offset >= 0; offset -= 1) {
     const dayDate = new Date(now);

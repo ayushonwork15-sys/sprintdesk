@@ -4,15 +4,12 @@ const mongoose = require('mongoose');
 
 let embeddedMongoServer = null;
 
-// Redact any embedded URI credentials before logging error messages
 const sanitizeMessage = (msg = '') =>
   String(msg).replace(/(mongodb(?:\+srv)?:\/\/)([^@\s/]+)@/gi, '$1<redacted>@');
 
 const connectDB = async (uri) => {
   let mongoUri = uri || process.env.MONGO_URI || process.env.MONGODB_URI;
 
-  // Optional local-dev convenience: launch a real local mongod via mongodb-memory-server
-  // with persistent WiredTiger disk storage when USE_EMBEDDED_MONGO=true in development.
   if (
     !uri &&
     process.env.NODE_ENV !== 'production' &&

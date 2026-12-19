@@ -120,7 +120,6 @@ export default function Login() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-7 px-6 sm:px-8 shadow-[0_4px_20px_rgba(15,23,42,0.06)] border border-slate-200 rounded-2xl">
-          {/* Switchable Admin / Member Login Portal */}
           <div
             role="tablist"
             aria-label="Login role selector"

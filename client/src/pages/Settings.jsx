@@ -109,7 +109,6 @@ export default function Settings() {
         subtitle="Manage your profile details, security credentials, and workspace status."
       />
 
-      {/* Account Overview */}
       <Card>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -138,7 +137,6 @@ export default function Settings() {
         </div>
       </Card>
 
-      {/* Appearance / Theme Preference */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
           <Palette className="w-4 h-4 text-[#1A73E8]" />
@@ -187,7 +185,6 @@ export default function Settings() {
         </div>
       </Card>
 
-      {/* Profile Form */}
       <Card>
         <div className="flex items-center gap-2 mb-5">
           <ShieldCheck className="w-4 h-4 text-[#1A73E8]" />
@@ -237,7 +234,6 @@ export default function Settings() {
         </form>
       </Card>
 
-      {/* Change Password Form */}
       <Card>
         <div className="flex items-center gap-2 mb-5">
           <KeyRound className="w-4 h-4 text-[#1A73E8]" />

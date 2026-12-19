@@ -20,13 +20,10 @@ const AppError = require('./utils/AppError');
 
 const app = express();
 
-// Trust the first reverse proxy (required on Render for accurate client IPs and rate limiting)
 app.set('trust proxy', 1);
 
-// Security headers
 app.use(helmet());
 
-// CORS configuration for allowed origins (comma-separated in CLIENT_URL)
 const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
 
 const getAllowedOrigins = () => {
@@ -41,7 +38,6 @@ const getAllowedOrigins = () => {
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow requests with no origin (e.g., Render health checks, curl, supertest)
       if (!origin) {
         return callback(null, true);
       }
@@ -57,16 +53,13 @@ app.use(
   })
 );
 
-// Request logging (disabled in tests to keep output clean)
 if (process.env.NODE_ENV !== 'test') {
   app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 }
 
-// Body parsers with safe size limits
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 
-// Health check endpoint
 app.get('/api/health', (_req, res) => {
   const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
   const dbState = dbStates[mongoose.connection.readyState] || 'unknown';
@@ -83,7 +76,6 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-// Mount REST API routes (with general rate limiting)
 app.use('/api', apiRateLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
@@ -95,7 +87,6 @@ app.use('/api/activity', activityRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/ai', aiRoutes);
 
-// 404 & Centralized Error Handlers
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 

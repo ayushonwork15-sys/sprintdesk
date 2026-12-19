@@ -18,14 +18,10 @@ describe('Project Health Analytics Formula', () => {
       { status: 'In Progress', dueDate: '2026-06-01T00:00:00Z' }, // overdue
       { status: 'To Do', dueDate: '2026-06-30T00:00:00Z' },
     ];
-    // C = 2/4 = 50%
-    // D = 3/4 = 75% (only 1 overdue)
     const bugs = [
       { severity: 'Critical', status: 'Open' },
       { severity: 'High', status: 'Open' },
     ];
-    // B = 1/2 = 50%
-    // Score = 0.6*50 + 0.2*75 + 0.2*50 = 30 + 15 + 10 = 55 => At Risk
     const result = calculateProjectHealth(tasks, bugs, now);
     expect(result.score).toBe(55);
     expect(result.status).toBe('At Risk');
@@ -39,7 +35,6 @@ describe('Project Health Analytics Formula', () => {
       { status: 'Done', dueDate: '2026-06-20T00:00:00Z' },
       { status: 'In Progress', dueDate: '2026-06-25T00:00:00Z' },
     ];
-    // C = 50, D = 100, B = 100 => 30 + 20 + 20 = 70 => Needs Attention
     const result = calculateProjectHealth(tasks, [], now);
     expect(result.score).toBe(70);
     expect(result.status).toBe('Needs Attention');
