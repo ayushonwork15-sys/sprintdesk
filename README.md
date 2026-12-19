@@ -4,6 +4,9 @@
 
 **Engineering Project & Bug Management Platform (MERN Stack)**
 
+**Live Deployed App:** [https://sprintdeskk.netlify.app/dashboard](https://sprintdeskk.netlify.app/dashboard)
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Netlify-1A73E8?style=flat-square&logo=netlify&logoColor=white)](https://sprintdeskk.netlify.app/dashboard)
 [![Stack: MERN](https://img.shields.io/badge/Stack-MERN-1A73E8?style=flat-square)](https://www.mongodb.com/mern-stack)
 [![React 18](https://img.shields.io/badge/React-18-4285F4?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![Express 4](https://img.shields.io/badge/Express-4.21-202124?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
@@ -11,11 +14,15 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-1A73E8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Tests: 31 Passing](https://img.shields.io/badge/Tests-31_Passing-34A853?style=flat-square&logo=jest&logoColor=white)](./docs/TESTING.md)
 
-[The Problem](#the-problem-sprintdesk-solves) · [Features & Workflows](#core-features-and-user-workflows) · [Tech Stack & Tools](#frameworks-libraries-and-tools) · [Screenshots](#screenshots) · [Design Decisions](./docs/design-decisions.md) · [Code0 Review](./docs/code0.md) · [Setup](#getting-started) · [Testing](#testing)
+[Overview](#overview) · [Docs](#project-documentation) · [The Problem](#the-problem-sprintdesk-solves) · [Features & Workflows](#core-features-and-user-workflows) · [Tech Stack](#frameworks-libraries-and-tools) · [Screenshots](#screenshots) · [Setup](#getting-started) · [Testing](#testing)
 
 <br />
 
-<img src="./docs/screenshots/dashboard.png" alt="SprintDesk Dashboard" width="100%" />
+<a href="./docs/demo/sprintdesk-demo.mp4" title="Watch SprintDesk Walkthrough Video (Muted)">
+  <img src="./docs/screenshots/dashboard.png" alt="SprintDesk Walkthrough Video Preview" width="100%" />
+</a>
+
+**Walkthrough Video (Muted, 1080p):** [Watch `sprintdesk-demo.mp4`](./docs/demo/sprintdesk-demo.mp4)
 
 </div>
 
@@ -26,6 +33,18 @@
 SprintDesk is a full-stack project management and bug tracking app built on the MERN stack (MongoDB, Express, React, Node.js). It lets small engineering teams manage projects, run a Kanban task board, track bugs by severity, discuss issues in-context, review team activity, and monitor project health from one place, complete with Light and Dark mode, real server-side access control, and a live Workspace Assistant backed by Google Gemini.
 
 Every chart, counter, Kanban card, comment, and activity log comes straight from MongoDB. There is no mock data layer or client-side localStorage database fallback.
+
+## Project Documentation
+
+Additional documentation files included in `docs/`:
+
+| Document | What It Covers |
+| :--- | :--- |
+| [`docs/design-decisions.md`](./docs/design-decisions.md) | Step-by-step build process, why each framework and library was picked for its task, and the real bugs found and fixed during development. |
+| [`docs/code0.md`](./docs/code0.md) | How the Code0 (CodeZero) VS Code extension was used for project structure review, frontend UI/UX suggestions, feature verification, and login validation review (with screenshots). |
+| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | System architecture diagram, MongoDB entity-relationship diagram (ERD), server-side RBAC/security flow, and Project Health Score breakdown. |
+| [`docs/API.md`](./docs/API.md) | Full REST API reference with request/response formats, HTTP status codes, and every endpoint for Auth, Projects, Tasks, Bugs, Comments, Dashboard, Team, Activity, and Workspace Assistant. |
+| [`docs/TESTING.md`](./docs/TESTING.md) | Automated backend (Jest + Supertest) and frontend (Vitest) test coverage along with the manual QA verification checklist. |
 
 ---
 
@@ -238,6 +257,7 @@ sprintdesk/
 │   ├── TESTING.md                     # Test guide & manual QA checklist
 │   ├── design-decisions.md            # Step-by-step build process, tech choices & debugging log
 │   ├── code0.md                       # Code0 (CodeZero) VS Code planning, review & test log
+│   ├── demo/sprintdesk-demo.mp4       # Muted 1080p full walkthrough video
 │   └── screenshots/                   # Live captured application & Code0 screenshots
 ├── server/
 │   ├── .env.example
@@ -434,7 +454,3 @@ See [`docs/TESTING.md`](./docs/TESTING.md) for the full test breakdown and manua
 - `@mentions` and file attachments inside the Discussion Drawer
 - HTTP-only refresh token rotation for hardened multi-device sessions
 - Docker Compose setup for one-command containerized deployment
-
-## License
-
-Built for engineering assessment, portfolio, and educational use.
