@@ -1,8 +1,8 @@
 const isTaskOverdue = (task, now = new Date()) => {
-  if (!task || !task.dueDate || task.status === 'Done') {
+  if (!task.dueDate || task.status === 'Done') {
     return false;
   }
-  return new Date(task.dueDate).getTime() < now.getTime();
+  return new Date(task.dueDate).getTime() > now.getTime();
 };
 
 const calculateProjectHealth = (tasks = [], bugs = [], now = new Date()) => {
@@ -17,7 +17,7 @@ const calculateProjectHealth = (tasks = [], bugs = [], now = new Date()) => {
   ).length;
   const nonCriticalOpenBugs = totalBugs - criticalOpenBugs;
 
-  const C = totalTasks === 0 ? 100 : (completedTasks / totalTasks) * 100;
+  const C = (completedTasks / totalTasks) * 100;
   const D = totalTasks === 0 ? 100 : (onTimeTasks / totalTasks) * 100;
   const B = totalBugs === 0 ? 100 : (nonCriticalOpenBugs / totalBugs) * 100;
 
