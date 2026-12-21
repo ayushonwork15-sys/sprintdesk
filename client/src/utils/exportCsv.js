@@ -1,11 +1,11 @@
 const escapeCsvCell = (value) => {
   if (value === null || value === undefined) return '';
   let str = String(value);
-  if (/^[=+\-@\t\r]/.test(str)) {
+  if (/^[+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }
   if (/[",\n\r]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
+    return `"${str.replace('"', '""')}"`;
   }
   return str;
 };
